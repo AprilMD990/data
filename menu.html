@@ -33,6 +33,9 @@ html,body{background:transparent;color:var(--ink);font-family:var(--mono);min-he
 /* foto di atas (rasio 16:9), teks di bawah foto, tidak menimpa */
 .pic{position:relative;height:0;padding-top:56.25%;background-color:var(--red);background-image:radial-gradient(var(--ink) 1.2px,transparent 1.7px);background-size:10px 10px;border-bottom:var(--bw) solid var(--ink);overflow:hidden;}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+/* setelah foto termuat: kotak mengikuti rasio asli foto, jadi tampil penuh tanpa terpotong */
+.pic.has{height:auto;padding-top:0;background:none;}
+.pic.has img{position:static;height:auto;object-fit:fill;}
 .hero .tag,.hero .ver{position:absolute;z-index:2;top:12px;font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 9px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);color:var(--ink);}
 .hero .ver{left:12px;background:var(--white);}
 .hero .tag{right:12px;background:var(--ink);color:var(--white);text-transform:uppercase;letter-spacing:.6px;}
@@ -106,13 +109,13 @@ html,body{background:transparent;color:var(--ink);font-family:var(--mono);min-he
 .cat:not(.open){cursor:pointer;}
 .cat:not(.open):active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink);}
 .cat-b{display:none;padding:10px;}
-.cat.open .cat-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.cat.open .cat-b{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;}
 
 /* command: nama tidak lagi dipecah di tengah kata; badge pindah ke bawah kalau tidak muat */
 .cmd{min-width:0;position:relative;font-family:var(--mono);font-size:11px;font-weight:700;line-height:1.3;letter-spacing:0;padding:7px 6px 7px 19px;background:var(--paper);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);color:var(--ink);display:flex;align-items:center;gap:4px;flex-wrap:wrap;overflow:hidden;cursor:pointer;}
 .cmd::before{content:"";position:absolute;left:6px;top:50%;margin-top:-4px;width:7px;height:7px;background:var(--red);border:1.5px solid var(--ink);}
-.cmd .n{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.cmd i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink);background:var(--pink);border:1.5px solid var(--ink);padding:0 3px;margin-left:0;flex:none;}
+.cmd .n{min-width:0;flex:1 1 auto;white-space:normal;overflow-wrap:anywhere;}
+.cmd i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink);background:var(--pink);border:1.5px solid var(--ink);padding:0 3px;margin-left:auto;flex:none;}
 .cmd:active,.cmd.hit{background:var(--pink);transform:translate(2px,2px);box-shadow:0 0 0 var(--ink);}
 .cmd small{display:block;width:100%;font-family:var(--mono);font-size:9px;font-weight:400;color:var(--soft);margin-top:2px;}
 .more{grid-column:1/-1;text-align:center;font-size:10.5px;color:var(--soft);padding:4px 0 0;}
@@ -316,7 +319,11 @@ $('#sCat').textContent = cats.length;
 // Gambar: kalau gagal dimuat, hero tetap pola titik merah dan avatar tetap huruf awal nama.
 function showImage(img, src) {
   if (!src || typeof src !== 'string') return;
-  img.onload = () => img.classList.remove('hide');
+  img.onload = () => {
+    img.classList.remove('hide');
+    const box = img.parentElement;
+    if (box && box.classList.contains('pic')) box.classList.add('has');
+  };
   img.onerror = () => img.classList.add('hide');
   img.src = src;
 }
