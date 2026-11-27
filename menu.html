@@ -29,13 +29,15 @@ html,body{background:transparent;color:var(--ink);font-family:var(--mono);min-he
 .app{width:100%;max-width:380px;background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:6px 6px 0 var(--ink);overflow:hidden;}
 
 /* ───────── hero ───────── */
-.hero{position:relative;height:200px;background-color:var(--red);background-image:radial-gradient(var(--ink) 1.2px,transparent 1.7px);background-size:10px 10px;border-bottom:var(--bw) solid var(--ink);}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;}
+.hero{position:relative;background:var(--paper);border-bottom:var(--bw) solid var(--ink);}
+/* foto di atas (rasio 16:9), teks di bawah foto, tidak menimpa */
+.pic{position:relative;height:0;padding-top:56.25%;background-color:var(--red);background-image:radial-gradient(var(--ink) 1.2px,transparent 1.7px);background-size:10px 10px;border-bottom:var(--bw) solid var(--ink);overflow:hidden;}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
 .hero .tag,.hero .ver{position:absolute;z-index:2;top:12px;font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 9px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);color:var(--ink);}
 .hero .ver{left:12px;background:var(--white);}
 .hero .tag{right:12px;background:var(--ink);color:var(--white);text-transform:uppercase;letter-spacing:.6px;}
 .hero .tag::before{content:"";display:inline-block;width:7px;height:7px;background:var(--red);border:2px solid var(--ink);margin-right:6px;vertical-align:0;}
-.hero .who{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;background:var(--white);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:8px 10px 9px;}
+.hero .who{position:relative;margin:14px 16px 16px 12px;background:var(--white);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:8px 10px 9px;}
 .who h1{font-family:var(--head);font-size:22px;font-weight:900;letter-spacing:-.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .who h1::after{content:"";display:block;width:46px;height:8px;background:var(--red);border:2px solid var(--ink);margin-top:5px;}
 .who p{font-size:11px;color:var(--ink);margin-top:6px;line-height:1.4;word-break:break-word;}
@@ -45,24 +47,24 @@ html,body{background:transparent;color:var(--ink);font-family:var(--mono);min-he
 
 .body{padding:0 12px 14px;}
 
-/* ───────── statistik ───────── */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 16px;}
-.stat{background:var(--red);color:var(--white);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:9px 2px 8px;text-align:center;min-width:0;}
+/* ───────── statistik (diperkecil agar tidak keluar kotak di WhatsApp) ───────── */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 16px;}
+.stat{background:var(--red);color:var(--white);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:9px 0 8px;text-align:center;min-width:0;overflow:hidden;}
 .stat:nth-child(2){background:var(--ink);color:var(--white);}
 .stat:nth-child(3){background:var(--pink);color:var(--ink);}
-.stat b{display:block;font-family:var(--head);font-size:20px;font-weight:900;letter-spacing:-.5px;}
-.stat span{display:block;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-top:3px;}
+.stat b{display:block;font-family:var(--head);font-size:16px;font-weight:900;letter-spacing:-1px;white-space:nowrap;}
+.stat span{display:block;font-size:8px;font-weight:700;letter-spacing:0;text-transform:uppercase;margin-top:3px;white-space:nowrap;}
 
 /* ───────── label seksi ───────── */
 .label{display:inline-block;background:var(--red);color:var(--white);border:2px solid var(--ink);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;margin-bottom:11px;transform:rotate(-1.5deg);}
 
 /* ───────── kartu info bot ───────── */
 .paper{background:var(--white);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:12px;margin-bottom:16px;}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
 .kv{min-width:0;}
 .paper .kv{background:var(--paper);border:2px solid var(--ink);padding:7px 9px;}
-.kv small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--soft);}
-.kv b{display:block;font-size:12.5px;font-weight:700;margin-top:2px;word-break:break-word;}
+.kv small{display:block;font-size:9px;font-weight:700;letter-spacing:0;text-transform:uppercase;color:var(--soft);}
+.kv b{display:block;font-size:11px;font-weight:700;letter-spacing:0;margin-top:2px;overflow-wrap:break-word;word-break:normal;}
 
 /* ───────── kartu profil ───────── */
 .dark{background:var(--red);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:12px;margin-bottom:16px;}
@@ -76,10 +78,10 @@ html,body{background:transparent;color:var(--ink);font-family:var(--mono);min-he
 .pmeta h2{font-family:var(--head);font-size:15px;font-weight:900;line-height:1.2;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .pmeta p{font-size:11px;color:var(--ink);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
-.bdg{font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;background:var(--white);border:2px solid var(--ink);color:var(--ink);}
+.bdg{font-size:10px;font-weight:700;letter-spacing:0;text-transform:uppercase;padding:2px 8px;background:var(--white);border:2px solid var(--ink);color:var(--ink);}
 .bdg.hot{background:var(--ink);color:var(--white);}
-.grid3{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.grid3 .kv b{font-size:12.5px;word-break:normal;overflow-wrap:normal;}
+.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.grid3 .kv b{font-size:11px;word-break:normal;overflow-wrap:break-word;}
 
 /* ───────── cari + tombol ───────── */
 .tools{display:flex;gap:10px;margin-bottom:14px;}
@@ -104,17 +106,20 @@ html,body{background:transparent;color:var(--ink);font-family:var(--mono);min-he
 .cat:not(.open){cursor:pointer;}
 .cat:not(.open):active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink);}
 .cat-b{display:none;padding:10px;}
-.cat.open .cat-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.cmd{min-width:0;position:relative;font-family:var(--mono);font-size:11px;font-weight:700;line-height:1.3;padding:7px 8px 7px 19px;background:var(--paper);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);color:var(--ink);white-space:normal;word-break:break-all;overflow-wrap:anywhere;cursor:pointer;}
+.cat.open .cat-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+
+/* command: nama tidak lagi dipecah di tengah kata; badge pindah ke bawah kalau tidak muat */
+.cmd{min-width:0;position:relative;font-family:var(--mono);font-size:11px;font-weight:700;line-height:1.3;letter-spacing:0;padding:7px 6px 7px 19px;background:var(--paper);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);color:var(--ink);display:flex;align-items:center;gap:4px;flex-wrap:wrap;overflow:hidden;cursor:pointer;}
 .cmd::before{content:"";position:absolute;left:6px;top:50%;margin-top:-4px;width:7px;height:7px;background:var(--red);border:1.5px solid var(--ink);}
-.cmd i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink);background:var(--pink);border:1.5px solid var(--ink);padding:0 3px;margin-left:4px;}
+.cmd .n{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cmd i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink);background:var(--pink);border:1.5px solid var(--ink);padding:0 3px;margin-left:0;flex:none;}
 .cmd:active,.cmd.hit{background:var(--pink);transform:translate(2px,2px);box-shadow:0 0 0 var(--ink);}
-.cmd small{display:block;font-family:var(--mono);font-size:9px;font-weight:400;color:var(--soft);margin-top:2px;}
+.cmd small{display:block;width:100%;font-family:var(--mono);font-size:9px;font-weight:400;color:var(--soft);margin-top:2px;}
 .more{grid-column:1/-1;text-align:center;font-size:10.5px;color:var(--soft);padding:4px 0 0;}
 .empty{grid-column:1/-1;text-align:center;color:var(--ink);font-size:12px;font-weight:700;padding:14px 0;}
 .res-h{display:inline-block;background:var(--ink);color:var(--paper);font-size:11px;font-weight:700;padding:3px 8px;margin:2px 0 12px;}
 
-.legend{font-size:10px;font-weight:700;color:var(--ink);text-align:center;margin:0 0 12px;line-height:1.6;}
+.legend{font-size:10px;font-weight:700;color:var(--ink);text-align:center;margin:0 0 12px;line-height:1.6;letter-spacing:0;}
 .note{margin-top:14px;padding:10px 12px;background:var(--pink);border:var(--bw) solid var(--ink);box-shadow:var(--sh);font-size:11px;line-height:1.55;color:var(--ink);white-space:pre-wrap;word-break:break-word;}
 .foot{text-align:center;font-size:10.5px;font-weight:700;color:var(--ink);margin-top:14px;}
 .foot b{background:var(--red);color:var(--white);padding:0 5px;}
@@ -140,9 +145,11 @@ html,body{background:transparent;color:var(--ink);font-family:var(--mono);min-he
   <div class="app">
 
     <div class="hero">
-      <img id="photo" alt="" class="hide">
-      <div class="ver" id="ver">v1</div>
-      <div class="tag" id="mode">Public</div>
+      <div class="pic">
+        <img id="photo" alt="" class="hide">
+        <div class="ver" id="ver">v1</div>
+        <div class="tag" id="mode">Public</div>
+      </div>
       <div class="who">
         <h1 id="bot">Bot</h1>
         <p id="hello">Hi!</p>
@@ -344,7 +351,8 @@ let anyMark = false;
 function cmdNode(entry, catName) {
   const name = cmdName(entry), mark = cmdMark(entry);
   const text = P + name;
-  const c = el('div', 'cmd', text);
+  const c = el('div', 'cmd');
+  c.appendChild(el('span', 'n', text));
   if (mark) { anyMark = true; c.appendChild(el('i', null, mark)); }
   if (catName) c.appendChild(el('small', null, catName));
   c.addEventListener('click', () => {
@@ -385,7 +393,7 @@ function renderCategory(i, filter) {
   const cat = cats[i];
   const box = el('div', 'cat open');
   box.style.setProperty('--c', COLORS[i % COLORS.length][0]);
-    box.style.setProperty('--cf', COLORS[i % COLORS.length][1]);
+  box.style.setProperty('--cf', COLORS[i % COLORS.length][1]);
 
   const head = catHead(cat, true);
   head.addEventListener('click', closeCategory);
