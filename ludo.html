@@ -3,29 +3,36 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{background:transparent;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#2b2a27;-webkit-font-smoothing:antialiased}
-.app{max-width:380px;margin:10px auto;background:#f3eee3;border:1px solid #d7cfbd;border-radius:14px;padding:12px}
-.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.app{max-width:380px;margin:10px auto;background:#f3eee3;border:1px solid #d7cfbd;border-radius:14px;padding:12px;overflow:hidden}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .hd b{font:700 21px Georgia,serif}
-.pl{display:flex;gap:8px;font-size:11.5px}
-.pl span{display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:20px;background:#e7dfcd}
+.pl{display:flex;gap:6px;font-size:11px;flex-wrap:wrap}
+.pl span{display:flex;align-items:center;gap:5px;padding:4px 8px;border-radius:20px;background:#e7dfcd;white-space:nowrap}
 .pl span.on{outline:2px solid #2b2a27}
-.pl i{width:10px;height:10px;border-radius:50%;display:block}
-svg{display:block;width:100%;height:auto}
-.tk{cursor:default}.tk.go{cursor:pointer}
+.pl i{width:10px;height:10px;border-radius:50%;display:block;flex:none}
+.pl em{font-style:normal}
+#bd{display:block;width:100%;height:auto}
 .ring{fill:none;stroke:#2b2a27;stroke-width:1.6;stroke-dasharray:3 2.5;animation:sp 3s linear infinite;transform-origin:center;transform-box:fill-box}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.ring{animation:none}}
-.bar{display:flex;align-items:center;gap:12px;margin-top:12px}
-#die{flex:none}
-#msg{flex:1;font-size:12.5px;line-height:1.4;min-height:36px}
-button{font-family:inherit;font-weight:700;font-size:13px;border:0;border-radius:8px;padding:11px 16px;background:#2b2a27;color:#f3eee3;cursor:pointer}
-button:disabled{opacity:.35}
+.bar{display:flex;align-items:center;gap:10px;margin-top:12px}
+#die{flex:none;display:block;width:48px;height:48px}
+#msg{flex:1;min-width:0;font-size:12.5px;line-height:1.4;min-height:36px}
+button{font-family:inherit;font-weight:700;font-size:13px;border:0;border-radius:8px;padding:11px 16px;background:#2b2a27;color:#f3eee3;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.35;cursor:default}
+#btn{flex:none}
+#pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#pick:empty{display:none}
+#pick button{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 8px;font-size:12.5px;background:#e7dfcd;color:#2b2a27;border:2px solid #2b2a27}
+#pick button i{width:16px;height:16px;border-radius:50%;background:#d8574f;color:#fff;font:700 10px/16px Arial,sans-serif;font-style:normal;text-align:center;flex:none}
+#pick button small{font-weight:600;font-size:10.5px;opacity:.7}
 .cr{margin-top:12px;text-align:center;font-size:10.5px;color:#8a8372}
 </style></head><body>
 <div class="app">
  <div class="hd"><b>Ludo</b><div class="pl"><span id="p0"><i style="background:#d8574f"></i>Kamu <em id="f0">0</em>/4</span><span id="p1"><i style="background:#e2b940"></i>Bot <em id="f1">0</em>/4</span></div></div>
  <svg id="bd" viewBox="0 0 300 300"></svg>
- <div class="bar"><svg id="die" width="48" height="48" viewBox="0 0 48 48"></svg><div id="msg"></div><button id="btn" onclick="humanRoll()">Lempar</button></div>
+ <div class="bar"><svg id="die" width="48" height="48" viewBox="0 0 48 48"></svg><div id="msg"></div><button type="button" id="btn">Lempar</button></div>
+ <div id="pick"></div>
  <div class="cr">Create By YannRzy Tech</div>
 </div>
 <script>
@@ -35,7 +42,7 @@ const C={r:'#d8574f',g:'#4f9d6e',y:'#e2b940',b:'#3f7fd6'},OFF={r:0,g:13,y:26,b:3
 const HOME={r:[1,2,3,4,5].map(i=>[i,7]),g:[1,2,3,4,5].map(i=>[7,i]),y:[13,12,11,10,9].map(i=>[i,7]),b:[13,12,11,10,9].map(i=>[7,i])};
 const SAFE=[0,8,13,21,26,34,39,47],COL=['r','y'],NM=['Kamu','Bot'];
 const pp={1:[[.5,.5]],2:[[.28,.28],[.72,.72]],3:[[.28,.28],[.5,.5],[.72,.72]],4:[[.28,.28],[.72,.28],[.28,.72],[.72,.72]],5:[[.28,.28],[.72,.28],[.5,.5],[.28,.72],[.72,.72]],6:[[.3,.25],[.7,.25],[.3,.5],[.7,.5],[.3,.75],[.7,.75]]};
-let S={tk:[[-1,-1,-1,-1],[-1,-1,-1,-1]],turn:0,d:0,mv:[],busy:false,over:false,msg:'Lempar dadu. Butuh angka 6 untuk keluar kandang.'};
+let S={tk:[[-1,-1,-1,-1],[-1,-1,-1,-1]],turn:0,d:0,mv:[],busy:false,over:false,msg:'Tekan tombol Lempar. Butuh angka 6 untuk keluar kandang.'};
 const cell=(c,r)=>[(c+.5)*20,(r+.5)*20];
 function xy(w,i){
   const c=COL[w],p=S.tk[w][i];
@@ -54,19 +61,28 @@ function board(){
   s+=`<g id="tks"></g>`;return s;
 }
 function star(x,y){let p=[];for(let i=0;i<10;i++){const r=i%2?2.6:6,a=Math.PI/5*i-Math.PI/2;p.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1))}return`<polygon points="${p.join(' ')}" fill="#b9ae93"/>`}
+function canPick(){return S.turn==0&&!S.busy&&!S.over&&S.d>0&&S.mv.length>1}
 function tokens(){
   const seen={};let s='';
   [0,1].forEach(w=>S.tk[w].forEach((p,i)=>{
     let[x,y]=xy(w,i);const key=Math.round(x)+','+Math.round(y);
     if(p>=0&&p<56){const n=seen[key]=(seen[key]||0)+1;x+=(n-1)*4;y-=(n-1)*4}
-    const go=S.turn==0&&S.mv.includes(i)&&w==0&&!S.busy;
-    s+=`<g class="tk ${go?'go':''}" ${go?`onclick="humanMove(${i})"`:''}>${go?`<circle class="ring" cx="${x}" cy="${y}" r="11.5"/>`:''}<circle cx="${x}" cy="${y}" r="7.5" fill="${C[COL[w]]}" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2.4" fill="#fff" fill-opacity=".85"/></g>`}));
+    const go=w==0&&canPick()&&S.mv.includes(i);
+    s+=`<g>${go?`<circle class="ring" cx="${x}" cy="${y}" r="11.5"/>`:''}<circle cx="${x}" cy="${y}" r="7.5" fill="${C[COL[w]]}" stroke="#fff" stroke-width="2"/>`+
+      (w==0?`<text x="${x}" y="${y+3}" text-anchor="middle" font-size="9" font-weight="700" font-family="Arial,sans-serif" fill="#fff">${i+1}</text>`:`<circle cx="${x}" cy="${y}" r="2.4" fill="#fff" fill-opacity=".85"/>`)+`</g>`}));
   $('tks').innerHTML=s;
+}
+function pickUI(){
+  const box=$('pick');
+  if(!canPick()){box.innerHTML='';return}
+  box.innerHTML=S.mv.map(i=>{
+    const p=S.tk[0][i],to=p<0?'keluar kandang':(p+S.d==56?'ke rumah':'maju '+S.d);
+    return`<button type="button" data-i="${i}"><i>${i+1}</i>Bidak ${i+1}<small>${to}</small></button>`}).join('');
 }
 function die(n){let s='<rect x="2" y="2" width="44" height="44" rx="9" fill="#fff" stroke="#2b2a27" stroke-width="2"/>';(pp[n]||[]).forEach(([x,y])=>s+=`<circle cx="${x*48}" cy="${y*48}" r="3.6" fill="#2b2a27"/>`);$('die').innerHTML=s}
 function ui(){
   [0,1].forEach(w=>{$('f'+w).textContent=S.tk[w].filter(p=>p==56).length;$('p'+w).className=S.turn==w&&!S.over?'on':''});
-  tokens();$('msg').textContent=S.msg;
+  tokens();pickUI();$('msg').textContent=S.msg;
   $('btn').disabled=S.turn!=0||S.busy||S.mv.length>0&&S.d>0||S.over;
   $('btn').textContent=S.over?'Selesai':'Lempar';
 }
@@ -82,11 +98,11 @@ function apply(w,i,d){
   return{cap,fin:t[i]==56};
 }
 async function roll(){
-  S.busy=true;for(let k=0;k<7;k++){die(1+Math.floor(Math.random()*6));await sleep(70)}
+  S.busy=true;ui();for(let k=0;k<7;k++){die(1+Math.floor(Math.random()*6));await sleep(70)}
   S.d=1+Math.floor(Math.random()*6);die(S.d);S.busy=false;return S.d;
 }
 function after(w,r,d){
-  if(S.tk[w].every(p=>p==56)){S.over=true;S.msg=w==0?'Kamu menang! Semua bidak sudah sampai rumah.':'Bot menang. Coba lagi!';S.mv=[];ui();return true}
+  if(S.tk[w].every(p=>p==56)){S.over=true;S.msg=w==0?'Kamu menang! Semua bidak sudah sampai rumah.':'Bot menang. Coba lagi!';S.mv=[];S.d=0;ui();return true}
   const extra=d==6||r.cap||r.fin;
   S.mv=[];S.d=0;
   if(!extra)S.turn=1-w;
@@ -94,15 +110,16 @@ function after(w,r,d){
   return false;
 }
 async function humanRoll(){
-  if(S.turn!=0||S.busy||S.over)return;
+  if(S.turn!=0||S.busy||S.over||S.mv.length)return;
   const d=await roll();S.mv=movable(0,d);
   if(!S.mv.length){S.msg=`Dapat ${d}, tidak ada bidak yang bisa jalan.`;S.turn=1;S.mv=[];S.d=0;ui();return botTurn()}
   if(S.mv.length==1)return humanMove(S.mv[0]);
-  S.msg=`Dapat ${d}. Pilih bidak yang bercincin.`;ui();
+  S.msg=`Dapat ${d}. Pilih bidak lewat tombol di bawah.`;ui();
 }
 async function humanMove(i){
+  if(!canPick()&&!(S.turn==0&&S.mv.length==1))return;
   if(!S.mv.includes(i))return;
-  const d=S.d,r=apply(0,i,d);ui();
+  const d=S.d,r=apply(0,i,d);
   if(after(0,r,d))return;
   ui();if(S.turn==1)botTurn();
 }
@@ -126,5 +143,7 @@ async function botLoop(){
     ui();
   }
 }
+$('btn').addEventListener('click',humanRoll);
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)humanMove(+b.dataset.i)});
 $('bd').innerHTML=board();die(1);ui();
 </script></body></html>
