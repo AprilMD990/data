@@ -27,6 +27,7 @@
 .paper .kv small{color:#8EB9FF !important;}
 .dark .kv b{color:black !important;}
 .paper .kv *{color:#FFFFFF !important;}
+.paper .kv *{color:#FFFFFF !important;background:transparent !important;}
 .paper .kv small{color:#8EB9FF !important;}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
@@ -525,7 +526,7 @@ var all=document.getElementsByTagName('*');
 for(var i=0;i<all.length;i++){
 var e=all[i];
 var s=getComputedStyle(e);
-if(s.backgroundColor=='rgb(0, 0, 0)'){
+if(s.backgroundColor=='rgb(0, 0, 0)'||s.backgroundColor=='rgb(4, 10, 30)'){
 e.style.color='white';
 }
 }
