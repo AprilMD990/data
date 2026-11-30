@@ -9,26 +9,18 @@
 :root{
   --ink:#01030A;
   --paper:#040A1E;
-  --white:#FFFFFF;
+  --white:#0A1735;
   --red:#0E6BFF;
-  --red2:#0A4FD6;
+  --red2:#0057D6;
   --pink:#38BDF8;
   --rose:#7DD3FC;
-  --grey:#0A1735;
+  --grey:#0E1E3E;
   --soft:#8EB9FF;
   --bw:3px;
-  --sh:4px 4px 0 #000, 0 0 18px rgba(14,107,255,.45);
+  --sh:4px 4px 0 var(--ink);
   --head:"Arial Black","Archivo Black",Impact,"Helvetica Neue",Arial,sans-serif;
   --mono:"Courier New",Courier,ui-monospace,Menlo,Consolas,monospace;
 }
-.who h1{color:black !important;}
-.who p{color:black !important;}
-.paper .kv b{color:white !important;}
-.paper .kv small{color:#8EB9FF !important;}
-.dark .kv b{color:black !important;}
-.paper .kv small{color:#8EB9FF !important;}
-.paper .cat .chead b{color:#000000 !important;}
-.paper .cat .chead{color:#000000 !important;}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 html,body{background:transparent;color:var(--ink);font-family:var(--mono);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
@@ -227,9 +219,9 @@ html,body{background:transparent;color:var(--ink);font-family:var(--mono);min-he
                     total = jumlah asli command kategori (kalau cmds hanya sebagian)
    - account      : (lama, masih didukung) dipakai kalau profile tidak ada */
 const DATA = /*DATA_START*/{
-  "bot": "Kaguya MD",
-  "name": "Vzn",
-  "creator": "YannRzy Tech",
+  "bot": "Shinobu MD",
+  "name": "Arily",
+  "creator": "Arily Tech",
   "prefix": ".",
   "mode": "Public",
   "photo": "",
@@ -251,8 +243,8 @@ const DATA = /*DATA_START*/{
     ["Mode", "Public"]
   ],
   "profile": {
-    "name": "Vzn",
-    "number": "6285956337454",
+    "name": "Arily",
+    "number": "6285729442542",
     "photo": "",
     "status": "Free User",
     "device": "Android",
@@ -519,18 +511,6 @@ $('#foot').appendChild(document.createTextNode(' command · ketuk untuk menyalin
 if (DATA.creator) { $('#foot').appendChild(document.createElement('br')); $('#foot').appendChild(document.createTextNode('Made by ' + DATA.creator)); }
 
 render();
-</script>
-<script>
-setInterval(function(){
-var all=document.getElementsByTagName('*');
-for(var i=0;i<all.length;i++){
-var e=all[i];
-var s=getComputedStyle(e);
-if(s.backgroundColor=='rgb(0, 0, 0)'||s.backgroundColor=='rgb(4, 10, 30)'){
-e.style.color='white';
-}
-}
-},500);
 </script>
 </body>
 </html>
